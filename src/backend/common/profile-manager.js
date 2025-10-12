@@ -4,6 +4,7 @@ const { app } = require("electron");
 const { JsonDB } = require("node-json-db");
 const fs = require("fs");
 const path = require("path");
+const dataPaths = require("./data-paths");
 const dataAccess = require("./data-access.js");
 const logger = require("../logwrapper");
 const sanitizeFileName = require("sanitize-filename");
@@ -147,7 +148,7 @@ function deleteProfile() {
 }
 
 const getPathInProfile = function(filepath) {
-    return path.join(dataAccess.getUserDataPath(),
+    return path.join(dataPaths.getUserDataPath(),
         "profiles",
         getLoggedInProfile(),
         filepath);

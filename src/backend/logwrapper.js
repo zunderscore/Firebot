@@ -2,13 +2,15 @@
 
 const electron = require("electron");
 const winston = require("winston");
-const dataAccess = require("./common/data-access.js");
-const app = electron.app || firebotAppDetails;
 const fs = require("fs");
 
-const LOG_FOLDER = dataAccess.getPathInUserData("/logs");
+const dataPaths = require("./common/data-paths");
 
-const settingsfile = dataAccess.getJsonDbInUserData("/global-settings");
+const app = electron.app || firebotAppDetails;
+
+const LOG_FOLDER = dataPaths.getPathInUserData("/logs");
+
+const settingsfile = dataPaths.getJsonDbInUserData("/global-settings");
 let rotateFileLogLevel = "info";
 
 let debugMode = false;

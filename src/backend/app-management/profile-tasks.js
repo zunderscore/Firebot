@@ -1,5 +1,6 @@
 "use strict";
 const logger = require("../logwrapper");
+const dataPaths = require("../common/data-paths");
 const dataAccess = require("../common/data-access");
 const profileManager = require("../common/profile-manager");
 const fs = require("fs");
@@ -20,8 +21,8 @@ function handleProfileRename() {
             // Delete the profile.
             logger.warn(`Profile ${currentProfileId} is marked for renaming. Renaming it now.`);
 
-            const currentProfilePath = dataAccess.getPathInUserData(`/profiles/${currentProfileId}`);
-            const renamedProfilePath = dataAccess.getPathInUserData(`/profiles/${newProfileId}`);
+            const currentProfilePath = dataPaths.getPathInUserData(`/profiles/${currentProfileId}`);
+            const renamedProfilePath = dataPaths.getPathInUserData(`/profiles/${newProfileId}`);
             logger.warn(currentProfilePath);
 
             try {
@@ -71,10 +72,10 @@ function handleProfileDeletion() {
         // Delete the profile.
         logger.warn(`Profile ${deletedProfile} is marked for deletion. Removing it now.`);
 
-        const profilePath = dataAccess.getPathInUserData(`/profiles/${deletedProfile}`);
+        const profilePath = dataPaths.getPathInUserData(`/profiles/${deletedProfile}`);
 
         logger.warn(profilePath);
-        dataAccess.deleteFolderRecursive(profilePath);
+        fs.rmSync(profilePath);
 
         // Remove it from active profiles.
         const profilePosition = activeProfiles.indexOf(deletedProfile);

@@ -3,7 +3,7 @@ import { JsonDB } from "node-json-db";
 import fs from "fs";
 import path from "path";
 import logger from "../logwrapper";
-import dataAccess from "./data-access";
+import * as dataAccess from "./data-access";
 import frontendCommunicator from "./frontend-communicator";
 import {
     FirebotAutoUpdateLevel,
@@ -14,7 +14,7 @@ import {
 } from "../../types/settings";
 
 class SettingsManager extends EventEmitter {
-    settingsCache = {};
+    settingsCache = {} as Partial<Record<keyof FirebotSettingsTypes, FirebotSettingsTypes>>;
 
     constructor() {
         super();
@@ -102,10 +102,10 @@ class SettingsManager extends EventEmitter {
         return success;
     }
 
-    private getDataFromFile(settingPath: string, forceCacheUpdate = false, defaultValue = undefined) {
+    private getDataFromFile(settingPath: string, forceCacheUpdate = false, defaultValue = undefined): any {
         try {
             if (this.settingsCache[settingPath] == null || forceCacheUpdate) {
-                const data = this.getSettingsFile().getData(settingPath);
+                const data = this.getSettingsFile().getData(settingPath) as unknown;
                 this.settingsCache[settingPath] = data ?? defaultValue;
             }
         } catch (err) {
@@ -143,7 +143,7 @@ class SettingsManager extends EventEmitter {
         return this.settingsCache[settingPath];
     }
 
-    private pushDataToFile(settingPath: string, data: unknown) {
+    private pushDataToFile(settingPath: string, data: unknown): void {
         try {
             this.getSettingsFile().push(settingPath, data);
             this.settingsCache[settingPath] = data;
@@ -153,7 +153,7 @@ class SettingsManager extends EventEmitter {
         }
     }
 
-    private pushDataToGlobalSettingsFile(settingPath: string, data: unknown) {
+    private pushDataToGlobalSettingsFile(settingPath: string, data: unknown): void {
         try {
             this.getGlobalSettingsFile().push(settingPath, data);
             this.settingsCache[settingPath] = data;
@@ -163,7 +163,7 @@ class SettingsManager extends EventEmitter {
         }
     }
 
-    private deleteUserDataAtPath(settingPath: string) {
+    private deleteUserDataAtPath(settingPath: string): void {
         try {
             this.getSettingsFile().delete(settingPath);
             delete this.settingsCache[settingPath];
@@ -185,7 +185,7 @@ class SettingsManager extends EventEmitter {
      * @param settingName Name of the setting
      * @returns String representing the full JSON path of the setting data
      */
-    getSettingPath(settingName: string) {
+    getSettingPath(settingName: string): string {
         return FirebotSettingsPaths[settingName] ?? `/settings/${settingName[0].toLowerCase()}${settingName.slice(1)}`;
     }
 

@@ -5,6 +5,7 @@ const { BrowserWindow, BrowserView, Menu, shell, dialog, nativeImage } = electro
 const path = require("path");
 const url = require("url");
 const windowStateKeeper = require("electron-window-state");
+const dataPaths = require("../../common/data-paths");
 const fileOpenHelpers = require("../file-open-helpers");
 const createTray = require('./tray-creation.js');
 const logger = require("../../logwrapper");
@@ -132,7 +133,6 @@ async function createIconImage(relativeIconPath) {
 
 async function createAppMenu() {
     const profileManager = require("../../common/profile-manager");
-    const dataAccess = require("../../common/data-access");
 
     const overlayInstances = SettingsManager.getSetting("OverlayInstances");
 
@@ -173,7 +173,7 @@ async function createAppMenu() {
                     sublabel: "Open the folder where logs are stored",
                     click: () => {
                         const rootFolder = path.resolve(
-                            dataAccess.getPathInUserData("/logs/")
+                            dataPaths.getPathInUserData("/logs/")
                         );
                         shell.openPath(rootFolder);
                     },

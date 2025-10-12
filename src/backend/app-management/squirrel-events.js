@@ -5,7 +5,7 @@ const { app } = electron;
 
 const path = require("path");
 const fs = require("fs");
-const dataAccess = require("../common/data-access.js");
+const dataPaths = require("../common/data-paths");
 
 exports.handleSquirrelEvents = () => {
     if (process.platform === "win32") {
@@ -56,8 +56,8 @@ exports.handleSquirrelEvents = () => {
             // Undo anything you did in the --squirrel-install and --squirrel-updated handlers
 
                 //attempt to delete the user-settings folder
-                fs.rmSync(dataAccess.getPathInUserData("/profiles"), { recursive: true });
-                fs.rmSync(dataAccess.getPathInUserData("global-settings.json"), { recursive: true });
+                fs.rmSync(dataPaths.getPathInUserData("/profiles"), { recursive: true });
+                fs.rmSync(dataPaths.getPathInUserData("global-settings.json"), { recursive: true });
 
                 Regedit.uninstallAll().finally(() => {
                 // Remove shortcuts
